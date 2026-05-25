@@ -11,6 +11,17 @@ func GetBooks(c *gin.Context) {
 	c.IndentedJSON(http.StatusOK, models.Books)
 }
 
+func GetBookByID(c *gin.Context) {
+	id := c.Param("id")
+	for _, book := range models.Books {
+		if book.ID == id {
+			c.IndentedJSON(http.StatusOK, book)
+			return
+		}
+	}
+	c.IndentedJSON(http.StatusNotFound, gin.H{"message": "book not found"})
+}
+
 func PostBooks(c *gin.Context) {
 	var newBook models.Book
 	if err := c.BindJSON(&newBook); err != nil {
