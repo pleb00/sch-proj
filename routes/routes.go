@@ -9,6 +9,10 @@ import (
 func SetupRouter() *gin.Engine {
 	r := gin.Default()
 
+	r.GET("/health", func(c *gin.Context) {
+		c.JSON(200, gin.H{"message": "OK"})
+	})
+
 	// Versioning your API is a "pro move"
 	v1 := r.Group("/api/v1")
 	{
